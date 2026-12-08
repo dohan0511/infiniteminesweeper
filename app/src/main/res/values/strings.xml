@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">InfiniteMinesweeper</string>
+    <string name="title_game">무한 지뢰 찾기</string>
+    <string name="high_score_default">최고 기록: 12345</string>
+    <string name="high_score_format">최고 기록: %d</string>
+    <string name="btn_game_start">게임 시작</string>
+    <string name="btn_settings">설정</string>
+    <string name="btn_how_to_play">게임 방법</string>
+    <string name="label_score">점수</string>
+    <string name="score_default">984</string>
+    <string name="label_difficulty">난이도: %d</string>
+    <string name="mode_move">이동</string>
+    <string name="mode_reveal">공개</string>
+    <string name="mode_flag">깃발</string>
+    <string name="title_game_over">게임 오버!</string>
+    <string name="label_final_score">최종 점수</string>
+    <string name="label_revealed_tiles">공개한 타일 수</string>
+    <string name="tiles_default">67</string>
+    <string name="btn_restart">다시 시작</string>
+    <string name="btn_main_menu">메인 화면</string>
+    <string name="setting_sfx">효과음</string>
+    <string name="setting_bgm">배경음</string>
+    <string name="setting_vibration">진동</string>
+    <string name="btn_back_to_main">메인 화면으로</string>
+    <string name="title_how_to_play_guide">게임 방법 안내</string>
+    <string name="section_overview">게임 개요</string>
+    <string name="desc_overview">지뢰를 피하며 안전한 타일을 공개하고,\n보드가 무한히 확장되는 지뢰 찾기 게임입니다.</string>
+    <string name="section_controls">기본 조작</string>
+    <string name="desc_move_control">화면의 보드 영역을\n이동합니다.</string>
+    <string name="desc_reveal_control">선택한 타일을\n공개합니다.</string>
+    <string name="desc_flag_control">지뢰가 있을 곳에\n깃발을 표시합니다.</string>
+    <string name="section_rules">게임 규칙</string>
+    <string name="rule_1">• 숫자는 주변 8칸의 지뢰 개수를 나타냅니다.</string>
+    <string name="rule_2">• 안전한 타일을 공개하면 탐색 영역이 확장됩니다.</string>
+    <string name="rule_3">• 지뢰를 공개하면 게임이 종료됩니다.</string>
+    <string name="btn_back_previous">이전으로</string>
+</resources>

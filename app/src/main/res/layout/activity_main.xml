@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="@color/white"
+    android:paddingStart="36dp"
+    android:paddingEnd="36dp"
+    android:paddingTop="24dp"
+    android:paddingBottom="24dp"
+    tools:context=".MainActivity">
+
+    <!-- 지뢰 폭탄 아이콘 -->
+    <ImageView
+        android:id="@+id/iv_bomb"
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:contentDescription="@string/title_game"
+        android:src="@drawable/ic_bomb" />
+
+    <!-- 앱 타이틀 -->
+    <TextView
+        android:id="@+id/tv_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="@string/title_game"
+        android:textColor="@color/text_primary"
+        android:textSize="36sp"
+        android:textStyle="bold" />
+
+    <!-- 최고 기록 영역 (트로피 아이콘 + 점수) -->
+    <TextView
+        android:id="@+id/tv_high_score"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="44dp"
+        android:drawablePadding="8dp"
+        android:gravity="center_vertical"
+        android:text="@string/high_score_default"
+        android:textColor="@color/text_secondary"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:drawableStartCompat="@drawable/ic_trophy"
+        app:drawableTint="@color/text_secondary" />
+
+    <!-- 게임 시작 버튼 -->
+    <Button
+        android:id="@+id/btn_game_start"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/bg_btn_start"
+        app:backgroundTint="@null"
+        android:text="@string/btn_game_start"
+        android:textColor="@color/white"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <!-- 설정 버튼 -->
+    <Button
+        android:id="@+id/btn_settings"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/bg_btn_secondary"
+        app:backgroundTint="@null"
+        android:drawableStart="@drawable/ic_settings"
+        app:drawableStartCompat="@drawable/ic_settings"
+        android:drawableTint="@color/text_primary"
+        app:drawableTint="@color/text_primary"
+        android:drawablePadding="8dp"
+        app:icon="@drawable/ic_settings"
+        app:iconGravity="textStart"
+        app:iconPadding="8dp"
+        app:iconTint="@color/text_primary"
+        android:text="@string/btn_settings"
+        android:textColor="@color/text_primary"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <!-- 게임 방법 버튼 -->
+    <Button
+        android:id="@+id/btn_how_to_play"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/bg_btn_secondary"
+        app:backgroundTint="@null"
+        android:drawableStart="@drawable/ic_book"
+        app:drawableStartCompat="@drawable/ic_book"
+        android:drawableTint="@color/text_primary"
+        app:drawableTint="@color/text_primary"
+        android:drawablePadding="8dp"
+        app:icon="@drawable/ic_book"
+        app:iconGravity="textStart"
+        app:iconPadding="8dp"
+        app:iconTint="@color/text_primary"
+        android:text="@string/btn_how_to_play"
+        android:textColor="@color/text_primary"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+</LinearLayout>

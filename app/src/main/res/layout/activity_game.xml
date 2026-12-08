@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/white">
+
+    <!-- 점수 및 난이도 헤더 영역 -->
+    <LinearLayout
+        android:id="@+id/layout_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="12dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_score_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/label_score"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tv_score"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/score_default"
+                android:textColor="@color/text_primary"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_difficulty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/label_difficulty"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- 구분선 -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#E0E0E0" />
+
+    <!-- 타일 보드 영역 (화면에 보이는 8x8 보드) -->
+    <FrameLayout
+        android:id="@+id/board_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="0dp">
+
+        <!-- 1:1 비율을 유지하는 정사각형 그리드 컨테이너 -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center">
+
+            <!-- 8x8 정사각형 타일 보드 그리드 -->
+            <GridLayout
+                android:id="@+id/grid_board"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:alignmentMode="alignMargins"
+                android:columnCount="8"
+                android:rowCount="8"
+                android:useDefaultMargins="false"
+                android:layout_margin="4dp"
+                app:layout_constraintDimensionRatio="1:1"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <!-- 행 1 -->
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_unopened"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_unopened"/>
+
+                <!-- 행 2 -->
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="2" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="2" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <ImageView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:contentDescription="@null" android:scaleType="centerInside" android:src="@drawable/ic_flag" app:tint="#4A4A4A"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+
+                <!-- 행 3 -->
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_unopened"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="2" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="2" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_unopened"/>
+
+                <!-- 행 4 -->
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="2" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <ImageView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:contentDescription="@null" android:scaleType="centerInside" android:src="@drawable/ic_flag" app:tint="#4A4A4A"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="2" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+
+                <!-- 행 5 -->
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_unopened"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="2" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+
+                <!-- 행 6 -->
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="2" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="2" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="2" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <ImageView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:contentDescription="@null" android:scaleType="centerInside" android:src="@drawable/ic_flag" app:tint="#4A4A4A"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+
+                <!-- 행 7 -->
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_unopened"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="2" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="2" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="2" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+
+                <!-- 행 8 -->
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_unopened"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_opened" android:gravity="center" android:text="1" android:textColor="#333333" android:textSize="14sp" android:textStyle="bold" tools:ignore="HardcodedText"/>
+                <TextView android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_unopened"/>
+
+            </GridLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </FrameLayout>
+
+    <!-- 하단 조작 영역 (이동 / 공개 / 깃발 모드 버튼) -->
+    <LinearLayout
+        android:id="@+id/layout_mode_controls"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:baselineAligned="false"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="24dp"
+        android:gravity="center">
+
+        <!-- 이동 모드 버튼 (4방향 화살표 아이콘 적용) -->
+        <LinearLayout
+            android:id="@+id/btn_mode_move"
+            android:layout_width="0dp"
+            android:layout_height="72dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="12dp"
+            android:background="@drawable/bg_btn_start"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/iv_mode_move"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:contentDescription="@string/mode_move"
+                android:src="@drawable/ic_move"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/tv_mode_move"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/mode_move"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- 공개 모드 버튼 -->
+        <LinearLayout
+            android:id="@+id/btn_mode_reveal"
+            android:layout_width="0dp"
+            android:layout_height="72dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="12dp"
+            android:background="@drawable/bg_btn_secondary"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/iv_mode_reveal"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:contentDescription="@string/mode_reveal"
+                android:src="@drawable/ic_reveal"
+                app:tint="@color/text_primary" />
+
+            <TextView
+                android:id="@+id/tv_mode_reveal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/mode_reveal"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- 깃발 모드 버튼 -->
+        <LinearLayout
+            android:id="@+id/btn_mode_flag"
+            android:layout_width="0dp"
+            android:layout_height="72dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_btn_secondary"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/iv_mode_flag"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:contentDescription="@string/mode_flag"
+                android:src="@drawable/ic_flag"
+                app:tint="@color/text_primary" />
+
+            <TextView
+                android:id="@+id/tv_mode_flag"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/mode_flag"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>
